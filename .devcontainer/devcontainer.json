@@ -1,1 +1,8 @@
+{
+  "name": "Success Pro (Flutter)",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "postCreateCommand": "git clone https://github.com/flutter/flutter.git -b stable --depth 1 /home/vscode/flutter && /home/vscode/flutter/bin/flutter precache --web",
+  "remoteEnv": { "PATH": "${containerEnv:PATH}:/home/vscode/flutter/bin" },
+  "forwardPorts": [8080]
+}
 
