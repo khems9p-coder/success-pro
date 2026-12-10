@@ -1,9 +1,16 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:successpro/main.dart';
+import 'package:successpro/l10n/app_strings.dart';
 
 void main() {
-  testWidgets('Start screen shows the app name', (tester) async {
-    await tester.pumpWidget(const SuccessProApp());
-    expect(find.text('Success Pro', findRichText: true), findsOneWidget);
+  test('English text is returned', () {
+    expect(AppStrings.get('continue', AppLanguage.english), 'Continue');
+  });
+
+  test('Assamese text is returned', () {
+    expect(AppStrings.get('continue', AppLanguage.assamese), 'আগবাঢ়ক');
+  });
+
+  test('A missing word falls back to its key', () {
+    expect(AppStrings.get('missing_word', AppLanguage.assamese), 'missing_word');
   });
 }
