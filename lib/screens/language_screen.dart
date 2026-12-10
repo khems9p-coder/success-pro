@@ -4,7 +4,7 @@ import '../l10n/app_strings.dart';
 import '../l10n/language_controller.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
-import 'home_placeholder.dart';
+import 'onboarding_screen.dart';
 
 class LanguageScreen extends StatefulWidget {
   const LanguageScreen({super.key});
@@ -59,7 +59,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
                   LanguageScope.read(context).setLanguage(selected);
                   Navigator.of(context).pushReplacement(
                     MaterialPageRoute<void>(
-                      builder: (_) => const HomePlaceholder(),
+                      builder: (_) => const OnboardingScreen(),
                     ),
                   );
                 },

@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -9,6 +10,8 @@ import 'theme/app_theme.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  // Wait until Firebase has restored a saved sign-in (if any).
+  await FirebaseAuth.instance.authStateChanges().first;
   final language = LanguageController();
   await language.load();
   runApp(SuccessProApp(language: language));
