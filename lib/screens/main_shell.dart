@@ -1,8 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/language_controller.dart';
+import '../models/course.dart';
+import '../services/course_service.dart';
 import '../services/profile_service.dart';
 import '../theme/app_colors.dart';
+import 'course_detail_screen.dart';
+import 'courses_screen.dart';
 import 'home_screen.dart';
 import 'profile_screen.dart';
 import 'tab_placeholder.dart';
@@ -16,7 +20,9 @@ class MainShell extends StatefulWidget {
 
 class _MainShellState extends State<MainShell> {
   int _tab = 0;
+  int _version = 0;
   UserProfile? _profile;
+  StudyStats _stats = const StudyStats();
 
   @override
   void initState() {
@@ -27,11 +33,28 @@ class _MainShellState extends State<MainShell> {
   Future<void> _reload() async {
     try {
       final profile = await ProfileService.load();
-      if (!mounted) return;
-      setState(() => _profile = profile);
+      if (mounted) setState(() => _profile = profile);
     } catch (_) {
-      // Keep showing the screen; the profile simply stays empty.
+      // Keep the last profile we had.
     }
+    try {
+      final stats = await CourseService.loadStats();
+      if (mounted) {
+        setState(() {
+          _stats = stats;
+          _version++;
+        });
+      }
+    } catch (_) {
+      // Keep the last stats we had.
+    }
+  }
+
+  Future<void> _openCourse(Course course) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => CourseDetailScreen(course: course)),
+    );
+    await _reload();
   }
 
   void _openTab(int index) => setState(() => _tab = index);
@@ -44,8 +67,17 @@ class _MainShellState extends State<MainShell> {
         child: IndexedStack(
           index: _tab,
           children: [
-            HomeScreen(profile: _profile, onOpenTab: _openTab),
-            const TabPlaceholder(titleKey: 'nav_courses', icon: Icons.menu_book_outlined),
+            HomeScreen(
+              profile: _profile,
+              stats: _stats,
+              onOpenTab: _openTab,
+              onOpenCourse: _openCourse,
+            ),
+            CoursesScreen(
+              profile: _profile,
+              version: _version,
+              onStudyChanged: _reload,
+            ),
             const TabPlaceholder(titleKey: 'nav_practice', icon: Icons.fact_check_outlined),
             const TabPlaceholder(titleKey: 'nav_progress', icon: Icons.insert_chart_outlined),
             ProfileScreen(profile: _profile, onProfileChanged: _reload),

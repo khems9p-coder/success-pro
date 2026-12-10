@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/language_controller.dart';
+import '../models/course.dart';
 import '../models/exam.dart';
 import '../services/profile_service.dart';
 import '../theme/app_colors.dart';
@@ -8,10 +9,18 @@ import '../theme/app_theme.dart';
 import '../utils/greeting.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key, required this.profile, required this.onOpenTab});
+  const HomeScreen({
+    super.key,
+    required this.profile,
+    required this.stats,
+    required this.onOpenTab,
+    required this.onOpenCourse,
+  });
 
   final UserProfile? profile;
+  final StudyStats stats;
   final ValueChanged<int> onOpenTab;
+  final ValueChanged<Course> onOpenCourse;
 
   void _comingSoon(BuildContext context) {
     final lang = LanguageScope.read(context);
@@ -65,9 +74,13 @@ class HomeScreen extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 22),
-        const _GoalCard(),
+        _GoalCard(stats: stats),
         const SizedBox(height: 18),
-        _ContinueCard(onBrowse: () => onOpenTab(1)),
+        _ContinueCard(
+          stats: stats,
+          onBrowse: () => onOpenTab(1),
+          onResume: onOpenCourse,
+        ),
         const SizedBox(height: 22),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -94,7 +107,7 @@ class HomeScreen extends StatelessWidget {
               icon: Icons.description_outlined,
               label: lang.t('study_notes'),
               color: AppColors.navy,
-              onTap: () => _comingSoon(context),
+              onTap: () => onOpenTab(1),
             ),
           ],
         ),
@@ -120,11 +133,24 @@ class HomeScreen extends StatelessWidget {
 }
 
 class _GoalCard extends StatelessWidget {
-  const _GoalCard();
+  const _GoalCard({required this.stats});
+
+  final StudyStats stats;
 
   @override
   Widget build(BuildContext context) {
     final lang = LanguageScope.of(context);
+    final minutes = stats.todayMinutes;
+    final value = (minutes / dailyGoalMinutes).clamp(0, 1).toDouble();
+    final String message;
+    if (minutes == 0) {
+      message = lang.t('goal_start');
+    } else if (minutes >= dailyGoalMinutes) {
+      message = lang.t('goal_done');
+    } else {
+      message = lang.t('goal_keep');
+    }
+
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(18),
@@ -136,13 +162,15 @@ class _GoalCard extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  const CircularProgressIndicator(
-                    value: 0,
+                  CircularProgressIndicator(
+                    value: value,
                     strokeWidth: 9,
                     backgroundColor: AppColors.tealSoft,
                     color: AppColors.teal,
                   ),
-                  Center(child: Text('0%', style: AppTheme.heading(20))),
+                  Center(
+                    child: Text('${(value * 100).round()}%', style: AppTheme.heading(20)),
+                  ),
                 ],
               ),
             ),
@@ -159,12 +187,17 @@ class _GoalCard extends StatelessWidget {
                       color: AppColors.textMuted,
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 2),
                   Text(
-                    lang.t('goal_start'),
-                    style: const TextStyle(fontSize: 14, color: AppColors.text),
+                    '$minutes / $dailyGoalMinutes ${lang.t('minutes_short')}',
+                    style: AppTheme.heading(17, weight: FontWeight.w700),
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 2),
+                  Text(
+                    message,
+                    style: const TextStyle(fontSize: 13, color: AppColors.text),
+                  ),
+                  const SizedBox(height: 8),
                   Row(
                     children: [
                       const Icon(
@@ -174,7 +207,7 @@ class _GoalCard extends StatelessWidget {
                       ),
                       const SizedBox(width: 6),
                       Text(
-                        '0 ${lang.t('streak_days')}',
+                        '${stats.streak} ${lang.t('streak_days')}',
                         style: const TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
@@ -194,13 +227,25 @@ class _GoalCard extends StatelessWidget {
 }
 
 class _ContinueCard extends StatelessWidget {
-  const _ContinueCard({required this.onBrowse});
+  const _ContinueCard({
+    required this.stats,
+    required this.onBrowse,
+    required this.onResume,
+  });
 
+  final StudyStats stats;
   final VoidCallback onBrowse;
+  final ValueChanged<Course> onResume;
 
   @override
   Widget build(BuildContext context) {
     final lang = LanguageScope.of(context);
+    final course = stats.lastCourse;
+    final percent = course == null
+        ? 0.0
+        : (stats.lastProgress?.percentOf(course.lessonCount) ?? 0.0);
+    final doneCount = stats.lastProgress?.completed.length ?? 0;
+
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
@@ -220,18 +265,48 @@ class _ContinueCard extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            lang.t('no_course_yet'),
+            course == null ? lang.t('no_course_yet') : course.title(lang.language),
             style: AppTheme.heading(18, color: Colors.white, weight: FontWeight.w700),
           ),
+          if (course != null) ...[
+            const SizedBox(height: 6),
+            Text(
+              '$doneCount / ${course.lessonCount} ${lang.t('lessons')}',
+              style: const TextStyle(fontSize: 13, color: AppColors.onNavyMuted),
+            ),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                Expanded(
+                  child: LinearProgressIndicator(
+                    value: percent,
+                    minHeight: 6,
+                    borderRadius: BorderRadius.circular(3),
+                    backgroundColor: AppColors.navyLight,
+                    color: AppColors.amber,
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Text(
+                  '${(percent * 100).round()}%',
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.white,
+                  ),
+                ),
+              ],
+            ),
+          ],
           const SizedBox(height: 14),
           FilledButton(
-            onPressed: onBrowse,
+            onPressed: course == null ? onBrowse : () => onResume(course),
             style: FilledButton.styleFrom(
               backgroundColor: Colors.white,
               foregroundColor: AppColors.navy,
               minimumSize: const Size(0, 44),
             ),
-            child: Text(lang.t('browse_courses')),
+            child: Text(course == null ? lang.t('browse_courses') : lang.t('resume')),
           ),
         ],
       ),
