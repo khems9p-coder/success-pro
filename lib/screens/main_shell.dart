@@ -9,8 +9,8 @@ import 'course_detail_screen.dart';
 import 'courses_screen.dart';
 import 'home_screen.dart';
 import 'practice_screen.dart';
+import 'progress_screen.dart';
 import 'profile_screen.dart';
-import 'tab_placeholder.dart';
 
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
@@ -80,7 +80,7 @@ class _MainShellState extends State<MainShell> {
               onStudyChanged: _reload,
             ),
             PracticeScreen(profile: _profile, version: _version, onChanged: _reload),
-            const TabPlaceholder(titleKey: 'nav_progress', icon: Icons.insert_chart_outlined),
+            ProgressScreen(profile: _profile, version: _version),
             ProfileScreen(profile: _profile, onProfileChanged: _reload),
           ],
         ),
