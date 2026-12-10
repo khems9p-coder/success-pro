@@ -6,7 +6,7 @@ import '../l10n/language_controller.dart';
 import '../services/auth_service.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
-import 'home_placeholder.dart';
+import 'after_sign_in.dart';
 import 'language_screen.dart';
 import 'onboarding_screen.dart';
 
@@ -41,7 +41,7 @@ class _SplashScreenState extends State<SplashScreen> {
     } else if (AuthService.currentUser == null) {
       next = const OnboardingScreen();
     } else {
-      next = const HomePlaceholder();
+      next = const AfterSignIn();
     }
     Navigator.of(context).pushReplacement(
       MaterialPageRoute<void>(builder: (_) => next),

@@ -1,3 +1,5 @@
+import 'app_strings_more.dart';
+
 enum AppLanguage { english, assamese }
 
 class AppStrings {
@@ -161,7 +163,7 @@ class AppStrings {
   /// Returns the text for [key] in [language]. Falls back to English,
   /// then to the key itself, so a missing word never crashes the app.
   static String get(String key, AppLanguage language) {
-    final entry = _values[key];
+    final entry = _values[key] ?? moreStrings[key];
     if (entry == null) return key;
     return entry[language] ?? entry[AppLanguage.english] ?? key;
   }

@@ -7,7 +7,7 @@ import '../theme/app_theme.dart';
 import '../utils/validators.dart';
 import '../widgets/app_text_field.dart';
 import '../widgets/auth_switch_line.dart';
-import 'home_placeholder.dart';
+import 'after_sign_in.dart';
 import 'login_screen.dart';
 
 class RegisterScreen extends StatefulWidget {
@@ -59,7 +59,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       );
       if (!mounted) return;
       Navigator.of(context).pushAndRemoveUntil(
-        MaterialPageRoute<void>(builder: (_) => const HomePlaceholder()),
+        MaterialPageRoute<void>(builder: (_) => const AfterSignIn()),
         (_) => false,
       );
     } catch (error) {

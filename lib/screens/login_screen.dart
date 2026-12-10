@@ -8,7 +8,7 @@ import '../utils/validators.dart';
 import '../widgets/app_logo.dart';
 import '../widgets/app_text_field.dart';
 import '../widgets/auth_switch_line.dart';
-import 'home_placeholder.dart';
+import 'after_sign_in.dart';
 import 'register_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -45,7 +45,7 @@ class _LoginScreenState extends State<LoginScreen> {
       await AuthService.logIn(_email.text, _password.text);
       if (!mounted) return;
       Navigator.of(context).pushAndRemoveUntil(
-        MaterialPageRoute<void>(builder: (_) => const HomePlaceholder()),
+        MaterialPageRoute<void>(builder: (_) => const AfterSignIn()),
         (_) => false,
       );
     } catch (error) {
