@@ -1,3 +1,5 @@
+import 'app_strings_updates.dart';
+import 'app_strings_settings.dart';
 import 'app_strings_progress.dart';
 import 'app_strings_quiz.dart';
 import 'app_strings_courses.dart';
@@ -166,7 +168,7 @@ class AppStrings {
   /// Returns the text for [key] in [language]. Falls back to English,
   /// then to the key itself, so a missing word never crashes the app.
   static String get(String key, AppLanguage language) {
-    final entry = _values[key] ?? moreStrings[key] ?? courseStrings[key] ?? quizStrings[key] ?? progressStrings[key];
+    final entry = _values[key] ?? moreStrings[key] ?? courseStrings[key] ?? quizStrings[key] ?? progressStrings[key] ?? settingsStrings[key] ?? updateStrings[key];
     if (entry == null) return key;
     return entry[language] ?? entry[AppLanguage.english] ?? key;
   }

@@ -5,11 +5,13 @@ class UserProfile {
   const UserProfile({
     required this.name,
     required this.email,
+    required this.mobile,
     required this.targetExams,
   });
 
   final String name;
   final String email;
+  final String mobile;
   final List<String> targetExams;
 
   List<String> get _words =>
@@ -41,6 +43,7 @@ class ProfileService {
     return UserProfile(
       name: (data['name'] as String?) ?? user.displayName ?? '',
       email: user.email ?? '',
+      mobile: (data['mobile'] as String?) ?? '',
       targetExams: exams.whereType<String>().toList(),
     );
   }
@@ -48,9 +51,34 @@ class ProfileService {
   static Future<void> saveExams(List<String> examIds) async {
     final user = FirebaseAuth.instance.currentUser;
     if (user == null) return;
-    await _doc(user.uid).set(
-      {'targetExams': examIds},
-      SetOptions(merge: true),
-    );
+    await _doc(user.uid).set({'targetExams': examIds}, SetOptions(merge: true));
+  }
+
+  static Future<void> saveDetails({required String name, required String mobile}) async {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) return;
+    await _doc(user.uid).set({
+      'name': name.trim(),
+      'mobile': mobile.trim(),
+    }, SetOptions(merge: true));
+    await user.updateDisplayName(name.trim());
+  }
+
+  /// Deletes the student's study data, profile and login.
+  /// May throw FirebaseAuthException 'requires-recent-login'.
+  static Future<void> deleteAccount() async {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) return;
+    final userDoc = _doc(user.uid);
+    for (final name in ['progress', 'daily', 'attempts']) {
+      final snapshot = await userDoc.collection(name).get();
+      final batch = FirebaseFirestore.instance.batch();
+      for (final doc in snapshot.docs) {
+        batch.delete(doc.reference);
+      }
+      await batch.commit();
+    }
+    await userDoc.delete();
+    await user.delete();
   }
 }

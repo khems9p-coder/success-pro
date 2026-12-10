@@ -1,0 +1,56 @@
+import 'app_strings.dart';
+
+const Map<String, Map<AppLanguage, String>> updateStrings = {
+  'all': {AppLanguage.english: 'All', AppLanguage.assamese: 'সকলো'},
+  'cat_national': {AppLanguage.english: 'National', AppLanguage.assamese: 'ৰাষ্ট্ৰীয়'},
+  'cat_assam': {AppLanguage.english: 'Assam', AppLanguage.assamese: 'অসম'},
+  'cat_international': {AppLanguage.english: 'International', AppLanguage.assamese: 'আন্তঃৰাষ্ট্ৰীয়'},
+  'cat_economy': {AppLanguage.english: 'Economy', AppLanguage.assamese: 'অৰ্থনীতি'},
+  'cat_schemes': {AppLanguage.english: 'Schemes', AppLanguage.assamese: 'আঁচনি'},
+  'cat_scitech': {AppLanguage.english: 'Sci-Tech', AppLanguage.assamese: 'বিজ্ঞান-প্ৰযুক্তি'},
+  'cat_editorial': {AppLanguage.english: 'Editorial', AppLanguage.assamese: 'সম্পাদকীয়'},
+  'no_news': {AppLanguage.english: 'No current affairs yet.', AppLanguage.assamese: 'এতিয়াও কোনো সাম্প্ৰতিক ঘটনা নাই।'},
+  'notifications': {AppLanguage.english: 'Notifications', AppLanguage.assamese: 'জাননী'},
+  'no_notices': {AppLanguage.english: 'No notifications yet.', AppLanguage.assamese: 'এতিয়াও কোনো জাননী নাই।'},
+  'upload_updates': {
+    AppLanguage.english: 'Upload sample updates (admin)',
+    AppLanguage.assamese: 'নমুনা আপডেট আপলোড কৰক (এডমিন)',
+  },
+  'uploaded_updates': {
+    AppLanguage.english: 'Sample updates uploaded.',
+    AppLanguage.assamese: 'নমুনা আপডেট আপলোড কৰা হ’ল।',
+  },
+  'add_news': {AppLanguage.english: 'Add current affairs', AppLanguage.assamese: 'সাম্প্ৰতিক ঘটনা যোগ কৰক'},
+  'add_notice': {AppLanguage.english: 'Add notification', AppLanguage.assamese: 'জাননী যোগ কৰক'},
+  'kind_news': {AppLanguage.english: 'Current affairs', AppLanguage.assamese: 'সাম্প্ৰতিক ঘটনা'},
+  'kind_notice': {AppLanguage.english: 'Exam notification', AppLanguage.assamese: 'পৰীক্ষাৰ জাননী'},
+  'category': {AppLanguage.english: 'Category', AppLanguage.assamese: 'শ্ৰেণী'},
+  'date_field': {AppLanguage.english: 'Date (YYYY-MM-DD)', AppLanguage.assamese: 'তাৰিখ (YYYY-MM-DD)'},
+  'title_en': {AppLanguage.english: 'Title (English)', AppLanguage.assamese: 'শিৰোনাম (ইংৰাজী)'},
+  'title_as': {AppLanguage.english: 'Title (Assamese)', AppLanguage.assamese: 'শিৰোনাম (অসমীয়া)'},
+  'summary_en': {AppLanguage.english: 'Short summary (English)', AppLanguage.assamese: 'চমু সাৰাংশ (ইংৰাজী)'},
+  'summary_as': {AppLanguage.english: 'Short summary (Assamese)', AppLanguage.assamese: 'চমু সাৰাংশ (অসমীয়া)'},
+  'body_en': {AppLanguage.english: 'Full text (English)', AppLanguage.assamese: 'সম্পূৰ্ণ লেখা (ইংৰাজী)'},
+  'body_as': {AppLanguage.english: 'Full text (Assamese)', AppLanguage.assamese: 'সম্পূৰ্ণ লেখা (অসমীয়া)'},
+  'body_hint': {
+    AppLanguage.english: 'Start a line with "## " for a heading or "- " for a point.',
+    AppLanguage.assamese: 'শিৰোনামৰ বাবে শাৰীৰ আৰম্ভণিত "## " আৰু বিন্দুৰ বাবে "- " লিখক।',
+  },
+  'publish': {AppLanguage.english: 'Publish', AppLanguage.assamese: 'প্ৰকাশ কৰক'},
+  'published_ok': {AppLanguage.english: 'Published.', AppLanguage.assamese: 'প্ৰকাশ কৰা হ’ল।'},
+  'err_date': {AppLanguage.english: 'Enter the date as YYYY-MM-DD.', AppLanguage.assamese: 'তাৰিখ YYYY-MM-DD ৰূপত লিখক।'},
+  'search_hint': {
+    AppLanguage.english: 'Search courses, lessons, tests, news',
+    AppLanguage.assamese: 'পাঠ্যক্ৰম, পাঠ, পৰীক্ষা, বাতৰি বিচাৰক',
+  },
+  'search_start': {
+    AppLanguage.english: 'Type at least 2 letters to search.',
+    AppLanguage.assamese: 'বিচাৰিবলৈ কমেও ২টা আখৰ লিখক।',
+  },
+  'no_results': {
+    AppLanguage.english: 'Nothing found. Try another word.',
+    AppLanguage.assamese: 'একো পোৱা নগ’ল। আন এটা শব্দ চেষ্টা কৰক।',
+  },
+  'section_lessons': {AppLanguage.english: 'Lessons', AppLanguage.assamese: 'পাঠসমূহ'},
+  'section_tests': {AppLanguage.english: 'Tests', AppLanguage.assamese: 'পৰীক্ষাসমূহ'},
+};

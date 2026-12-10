@@ -1,14 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../l10n/app_strings.dart';
 import '../l10n/language_controller.dart';
 import '../models/exam.dart';
 import '../services/auth_service.dart';
 import '../services/profile_service.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import 'edit_profile_screen.dart';
 import 'exam_select_screen.dart';
+import 'info_screen.dart';
 import 'onboarding_screen.dart';
+import 'settings_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({
@@ -20,6 +22,13 @@ class ProfileScreen extends StatelessWidget {
   final UserProfile? profile;
   final Future<void> Function() onProfileChanged;
 
+  Future<void> _editProfile(BuildContext context) async {
+    final changed = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(builder: (_) => EditProfileScreen(profile: profile)),
+    );
+    if (changed == true) await onProfileChanged();
+  }
+
   Future<void> _editExams(BuildContext context) async {
     final changed = await Navigator.of(context).push<bool>(
       MaterialPageRoute(
@@ -30,6 +39,18 @@ class ProfileScreen extends StatelessWidget {
       ),
     );
     if (changed == true) await onProfileChanged();
+  }
+
+  Future<void> _openSettings(BuildContext context) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => SettingsScreen(
+          profile: profile,
+          onProfileChanged: onProfileChanged,
+        ),
+      ),
+    );
+    await onProfileChanged();
   }
 
   Future<void> _logOut(BuildContext context) async {
@@ -47,35 +68,55 @@ class ProfileScreen extends StatelessWidget {
     final exams = [
       for (final id in profile?.targetExams ?? const <String>[]) examById(id),
     ].whereType<Exam>().toList();
+    final mobile = profile?.mobile ?? '';
 
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
-        Text(lang.t('nav_profile'), style: AppTheme.heading(24)),
-        const SizedBox(height: 16),
+        Row(
+          children: [
+            Expanded(child: Text(lang.t('nav_profile'), style: AppTheme.heading(24))),
+            IconButton(
+              tooltip: lang.t('settings'),
+              onPressed: () => _openSettings(context),
+              icon: const Icon(Icons.settings_outlined, color: AppColors.navy),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
         Card(
           child: Padding(
             padding: const EdgeInsets.all(20),
             child: Column(
               children: [
                 CircleAvatar(
-                  radius: 40,
+                  radius: 42,
                   backgroundColor: AppColors.navy,
                   child: Text(
                     profile?.initials ?? '',
-                    style: AppTheme.heading(26, color: AppColors.amber),
+                    style: AppTheme.heading(28, color: AppColors.amber),
                   ),
                 ),
                 const SizedBox(height: 12),
                 Text(
                   profile?.name ?? '',
                   textAlign: TextAlign.center,
-                  style: AppTheme.heading(19),
+                  style: AppTheme.heading(20),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   profile?.email ?? '',
                   style: const TextStyle(fontSize: 13, color: AppColors.textMuted),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  mobile.isEmpty ? lang.t('mobile_not_set') : mobile,
+                  style: const TextStyle(fontSize: 13, color: AppColors.textMuted),
+                ),
+                const SizedBox(height: 16),
+                OutlinedButton(
+                  onPressed: () => _editProfile(context),
+                  child: Text(lang.t('edit_profile')),
                 ),
               ],
             ),
@@ -88,10 +129,7 @@ class ProfileScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  lang.t('my_exams'),
-                  style: AppTheme.heading(16, weight: FontWeight.w700),
-                ),
+                Text(lang.t('my_exams'), style: AppTheme.heading(16, weight: FontWeight.w700)),
                 const SizedBox(height: 10),
                 Wrap(
                   spacing: 8,
@@ -116,27 +154,25 @@ class ProfileScreen extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  lang.t('language'),
-                  style: AppTheme.heading(16, weight: FontWeight.w700),
+          clipBehavior: Clip.antiAlias,
+          child: Column(
+            children: [
+              ListTile(
+                leading: const Icon(Icons.settings_outlined, color: AppColors.navy),
+                title: Text(lang.t('settings')),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => _openSettings(context),
+              ),
+              const Divider(height: 1, color: Color(0xFFEEF0F4)),
+              ListTile(
+                leading: const Icon(Icons.help_outline, color: AppColors.navy),
+                title: Text(lang.t('help')),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const InfoScreen(page: 'help')),
                 ),
-                const SizedBox(height: 10),
-                SegmentedButton<AppLanguage>(
-                  segments: const [
-                    ButtonSegment(value: AppLanguage.english, label: Text('English')),
-                    ButtonSegment(value: AppLanguage.assamese, label: Text('অসমীয়া')),
-                  ],
-                  selected: {lang.language},
-                  onSelectionChanged: (choice) =>
-                      LanguageScope.read(context).setLanguage(choice.first),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
         const SizedBox(height: 20),
