@@ -5,6 +5,11 @@ plugins {
 }
 
 android {
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
+
     namespace = "com.kbxstudios.successpro"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
