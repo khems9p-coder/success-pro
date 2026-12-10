@@ -8,6 +8,7 @@ import '../theme/app_colors.dart';
 import 'course_detail_screen.dart';
 import 'courses_screen.dart';
 import 'home_screen.dart';
+import 'practice_screen.dart';
 import 'profile_screen.dart';
 import 'tab_placeholder.dart';
 
@@ -78,7 +79,7 @@ class _MainShellState extends State<MainShell> {
               version: _version,
               onStudyChanged: _reload,
             ),
-            const TabPlaceholder(titleKey: 'nav_practice', icon: Icons.fact_check_outlined),
+            PracticeScreen(profile: _profile, version: _version, onChanged: _reload),
             const TabPlaceholder(titleKey: 'nav_progress', icon: Icons.insert_chart_outlined),
             ProfileScreen(profile: _profile, onProfileChanged: _reload),
           ],
