@@ -1,3 +1,5 @@
+import 'package:successpro/guide/exam_guide_screen.dart';
+import 'package:successpro/screens/current_affairs_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/language_controller.dart';
@@ -101,13 +103,13 @@ class HomeScreen extends StatelessWidget {
               icon: Icons.newspaper_outlined,
               label: lang.t('current_affairs'),
               color: AppColors.amberText,
-              onTap: () => _comingSoon(context),
+              onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CurrentAffairsScreen())),
             ),
             _QuickAction(
               icon: Icons.description_outlined,
               label: lang.t('study_notes'),
               color: AppColors.navy,
-              onTap: () => onOpenTab(1),
+              onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ExamGuideScreen())),
             ),
           ],
         ),

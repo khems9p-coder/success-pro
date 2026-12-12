@@ -1,3 +1,4 @@
+import 'package:successpro/admin/admin_courses.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/language_controller.dart';
@@ -153,6 +154,7 @@ class ProfileScreen extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 16),
+        const AdminCoursesTile(),
         Card(
           clipBehavior: Clip.antiAlias,
           child: Column(
